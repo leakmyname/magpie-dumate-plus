@@ -135,9 +135,9 @@ export function computeUsage(result, creds = {}) {
   const main = usageWindow({
     name: "积分余额",
     used: usedPct,
-    display: `已用 ${fmtPoints(used)} / ${fmtPoints(total)} 积分`,
+    display: `剩余 ${fmtPoints(remaining)} / ${fmtPoints(total)} 积分`,
     unit: "积分",
-    ...(total > 0 ? { amount: remaining, limit: total } : {}),
+    ...(total > 0 ? { amount: used, limit: total } : {}),
     ...(earliest ? { runsOutAt: earliest.iso, runsOut: earliest.runsOut } : {}),
   })
 

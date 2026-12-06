@@ -55,8 +55,8 @@ test("分池：余额只算 dumate+active，comate 与 inactive 分期不进余�
   assert.equal(main.name, "积分余额")
   assert.notEqual(main.aside, true)
   assert.equal(main.limit, 5610)
-  assert.equal(main.amount, 5609.76)
-  assert.equal(main.display, "已用 0.24 / 5610 积分")
+  assert.equal(main.amount, 0.24)
+  assert.equal(main.display, "剩余 5609.76 / 5610 积分")
   assert.equal(u.user, "测试账号")
   assert.equal(u.signIn, "kept")
 
@@ -78,7 +78,7 @@ test("product 缺省按 dumate；usedPoints 十进制字符串精度", () => {
   delete p.product
   const u = computeUsage(overview({ subscription: [p] }), CREDS)
   assert.equal(u.balance, "100.25 积分")
-  assert.equal(u.windows[0].amount, 100.25)
+  assert.equal(u.windows[0].amount, 0.25)
   assert.equal(u.windows[0].limit, 100.5)
 })
 
@@ -255,7 +255,7 @@ test("used 池不计入未来分期（核心回归）", () => {
   const future = u.windows.find((w) => w.name === "未来分期")
   assert.equal(future, undefined, `used 池合计 5070 不该产生未来分期窗口，实际：${future?.display}`)
   // 余额只按 active 算，不受 used 池影响
-  assert.equal(u.windows[0].display, "已用 2000 / 10000 积分")
+  assert.equal(u.windows[0].display, "剩余 8000 / 10000 积分")
 })
 
 test("真正的 inactive 池仍显示未来分期（不能为了修 bug 把它也屏蔽）", () => {
